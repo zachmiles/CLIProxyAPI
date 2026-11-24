@@ -25,6 +25,8 @@ const (
 	Provider = "opencode-go"
 	// BaseURL is Go's OpenAI Chat Completions inference endpoint.
 	BaseURL = "https://opencode.ai/inference/go/openai/v1"
+	// SystemOneURL is Go's native decision inference endpoint.
+	SystemOneURL = "https://opencode.ai/inference/go/systemone/v1/systemone"
 	// Console accepts any client id.
 	clientID    = "cli-proxy-api"
 	httpTimeout = 30 * time.Second

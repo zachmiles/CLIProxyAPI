@@ -1123,6 +1123,12 @@ func (m *Manager) RefreshHomeSelectionAfterUnauthorized(ctx context.Context, sel
 	return current, false, nil
 }
 
+// RefreshAuthAfterUnauthorized lets native HTTP routes use normal local OAuth
+// recovery. The caller may retry the request once with the returned credential.
+func (m *Manager) RefreshAuthAfterUnauthorized(ctx context.Context, failedAuth *Auth, execErr error) (*Auth, bool) {
+	return m.tryRefreshAfterUnauthorized(ctx, failedAuth, execErr, false)
+}
+
 // tryRefreshAfterUnauthorized refreshes local OAuth credentials once after a
 // 401 so the current auth can be retried before fallback/suspend.
 func (m *Manager) tryRefreshAfterUnauthorized(ctx context.Context, auth *Auth, execErr error, alreadyTried bool, clientHeaders ...http.Header) (*Auth, bool) {

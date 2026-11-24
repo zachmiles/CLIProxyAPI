@@ -98,6 +98,10 @@ func (e *OpenAICompatExecutor) HttpRequest(ctx context.Context, auth *cliproxyau
 		return nil, err
 	}
 	httpClient := helps.NewProxyAwareHTTPClient(ctx, e.cfg, auth, 0)
+	if httpReq.URL.String() == opencodeauth.SystemOneURL {
+		// Return Go's actual response and keep Console headers on this endpoint.
+		httpClient.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	}
 	return httpClient.Do(httpReq)
 }
 
