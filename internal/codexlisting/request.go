@@ -12,7 +12,7 @@ import (
 
 const (
 	Endpoint      = "https://chatgpt.com/backend-api/codex/models"
-	ClientVersion = "0.159.0"
+	ClientVersion = "0.177.1"
 	originator    = "codex_cli_rs"
 	userAgent     = originator + "/" + ClientVersion + " (Mac OS 26.3.1; arm64) iTerm.app/3.6.9"
 )

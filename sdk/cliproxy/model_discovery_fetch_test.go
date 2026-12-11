@@ -32,9 +32,9 @@ func TestDiscoveryFetchListings(t *testing.T) {
 	}{
 		{
 			channel: "codex", path: "/backend-api/codex/models",
-			query: url.Values{"client_version": {"0.159.0"}},
+			query: url.Values{"client_version": {"0.177.1"}},
 			headers: map[string]string{
-				"Originator": "codex_cli_rs", "User-Agent": "codex_cli_rs/0.159.0 (Mac OS 26.3.1; arm64) iTerm.app/3.6.9",
+				"Originator": "codex_cli_rs", "User-Agent": "codex_cli_rs/0.177.1 (Mac OS 26.3.1; arm64) iTerm.app/3.6.9",
 				"ChatGPT-Account-Id": "account-1", "X-Test-Header": "custom",
 			},
 			body: `{"models":[{"slug":"Acme/model.1","display_name":"New Model","visibility":"list",
